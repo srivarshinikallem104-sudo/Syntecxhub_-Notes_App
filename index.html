@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Smart Notes</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="background"></div>
+
+<div class="app">
+  <h1>📝 Smart Notes</h1>
+  <p class="subtitle">Professional Notes Manager</p>
+
+  <!-- Note Input -->
+  <textarea id="noteInput" placeholder="Write your note..." maxlength="300"></textarea>
+
+  <div class="top-controls">
+    <span id="charCount">0 / 300</span>
+    <select id="category">
+      <option value="Work">Work</option>
+      <option value="Personal">Personal</option>
+      <option value="Study">Study</option>
+    </select>
+    <input type="color" id="noteColor" value="#ffffff">
+    <button onclick="addNote()">Add Note</button>
+  </div>
+
+  <!-- Search & Sort -->
+  <div class="filters">
+    <input type="text" id="search" placeholder="🔍 Search notes..." onkeyup="searchNotes()">
+    <select id="sort" onchange="sortNotes()">
+      <option value="new">Newest</option>
+      <option value="old">Oldest</option>
+      <option value="pinned">Pinned</option>
+    </select>
+    <button onclick="toggleTheme()">🌙</button>
+    <button onclick="exportNotes()">📤 Export</button>
+  </div>
+
+  <!-- Notes -->
+  <div id="notesContainer"></div>
+  <p id="emptyMsg">No notes yet. Start writing ✨</p>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
